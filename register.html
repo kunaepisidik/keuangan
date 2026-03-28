@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Akun Baru</title>
+    <style>
+        /* Style Keterangan & Tombol WhatsApp */
+        .admin-contact {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .admin-contact p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+        }
+
+        /* Ikon WhatsApp Sederhana (SVG) */
+        .icon-wa {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+        /* Style untuk tombol yang dinonaktifkan */
+        .btn-disabled {
+            width: 100%;
+            padding: 14px;
+            background-color: #cbd5e1; /* Warna abu-abu muda */
+            color: #64748b;            /* Warna teks abu-abu tua */
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: not-allowed;       /* Kursor tanda dilarang */
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        /* Opsional: Jika ingin otomatis berubah saat state disabled aktif */
+        button:disabled {
+            background-color: #cbd5e1 !important;
+            color: #64748b !important;
+            cursor: not-allowed !important;
+            transform: none !important;
+        }
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container Card */
+        .register-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Help text untuk PIN */
+        .help-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Submit Button */
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-register:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-register:active {
+            transform: scale(0.98);
+        }
+
+        /* Link ke Login */
+        .footer-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .footer-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <h2>Buat Akun</h2>
+
+        <div class="admin-contact">
+    <p>Untuk Mendaftar Silahkan Hubungi Admin Melalui Link Berikut Ini</p>
+    <a href="https://wa.me/628978826864?text=Halo%20Admin%20Saya%20Ingin%20Mendaftar%20Di%20Aplikasi%20Keuangan%20dan%20hutang%20piutang" 
+       class="btn-whatsapp" 
+       target="_blank">
+        <svg class="icon-wa" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.312 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.44-9.889 9.888-.001 2.225.586 3.891 1.746 5.634l-.999 3.648 3.822-.985z"/>
+        </svg>
+        Hubungi Admin
+    </a>
+</div><br>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="fullName">Nama Lengkap</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Masukkan nama lengkap" required disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Pilih username" required disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="pin">PIN Keamanan</label>
+                <input type="password" id="pin" name="pin" 
+                       placeholder="6 Digit angka" 
+                       inputmode="numeric" 
+                       pattern="[0-9]*" 
+                       maxlength="6" 
+                       required disabled>
+                <p class="help-text">Gunakan 6 digit angka yang sulit ditebak.</p>
+            </div>
+
+            <button type="submit" class="btn-disabled" disabled>Daftar Sekarang</button>
+        </form>
+
+        
+
+        <div class="footer-link">
+            Sudah punya akun? <a href="login.html">Masuk di sini</a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    // 1. Konfigurasi Supabase
+    const SUPABASE_URL = 'https://etqepcxvvceozenioltx.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV0cWVwY3h2dmNlb3plbmlvbHR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3MDU4MTcsImV4cCI6MjA5MDI4MTgxN30.1ddmQvAJDSxqhQExtzrrShpw8HQQhlNDrmHR7DxpafY';
+    
+    // PERBAIKAN: Ganti nama variabel dari 'supabase' menjadi 'supabaseClient'
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const registerForm = document.getElementById('registerForm');
+    const btnRegister = document.querySelector('.btn-register');
+
+    registerForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const fullName = document.getElementById('fullName').value;
+        const username = document.getElementById('username').value;
+        const pin = document.getElementById('pin').value;
+
+        if(pin.length < 6) {
+            alert("PIN harus 6 digit!");
+            return;
+        }
+
+        btnRegister.innerText = "Mendaftarkan...";
+        btnRegister.disabled = true;
+
+        try {
+            // Gunakan nama variabel baru 'supabaseClient' di sini
+            const { data, error } = await supabaseClient
+                .from('profiles')
+                .insert([
+                    { 
+                        full_name: fullName, 
+                        username: username, 
+                        pin: pin 
+                    }
+                ])
+                .select();
+
+            if (error) {
+                if(error.code === '23505') {
+                    alert("Username sudah digunakan, cari yang lain ya!");
+                } else {
+                    throw error;
+                }
+            } else {
+                alert("Registrasi Berhasil!");
+                registerForm.reset();
+            }
+
+        } catch (error) {
+            console.error('Error detail:', error);
+            alert("Terjadi kesalahan: " + error.message);
+        } finally {
+            btnRegister.innerText = "Daftar Sekarang";
+            btnRegister.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

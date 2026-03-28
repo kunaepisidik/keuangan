@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Pengguna</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container Card */
+        .login-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #10b981; /* Warna hijau untuk membedakan dengan Register */
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Submit Button */
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background-color: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: #059669;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        .btn-login:disabled {
+            background-color: #a7f3d0;
+            cursor: not-allowed;
+        }
+
+        /* Link ke Register */
+        .footer-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .footer-link a {
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Masuk ke Akun</h2>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pin">PIN Keamanan</label>
+                <input type="password" id="pin" name="pin" 
+                       placeholder="6 Digit angka" 
+                       inputmode="numeric" 
+                       pattern="[0-9]*" 
+                       maxlength="6" 
+                       required>
+            </div>
+
+            <button type="submit" class="btn-login" id="btnLogin">Masuk</button>
+        </form>
+
+        <div class="footer-link">
+            Belum punya akun? <a href="register.html">Daftar di sini</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // 1. Konfigurasi Supabase (Gunakan URL & Key yang sama dengan Register)
+        const SUPABASE_URL = 'https://etqepcxvvceozenioltx.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV0cWVwY3h2dmNlb3plbmlvbHR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3MDU4MTcsImV4cCI6MjA5MDI4MTgxN30.1ddmQvAJDSxqhQExtzrrShpw8HQQhlNDrmHR7DxpafY';
+        
+        // Gunakan nama variabel yang unik untuk menghindari error redeclare
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const loginForm = document.getElementById('loginForm');
+        const btnLogin = document.getElementById('btnLogin');
+
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const usernameInput = document.getElementById('username').value;
+            const pinInput = document.getElementById('pin').value;
+
+            btnLogin.innerText = "Memeriksa...";
+            btnLogin.disabled = true;
+
+            try {
+                // Query ke tabel 'profiles'
+                const { data, error } = await supabaseClient
+                    .from('profiles')
+                    .select('full_name, username')
+                    .eq('username', usernameInput)
+                    .eq('pin', pinInput)
+                    .single(); 
+
+                if (error || !data) {
+                    alert("Username atau PIN salah. Silakan coba lagi.");
+                } else {
+                    // 1. Simpan data user ke storage browser agar bisa dibaca di index.html
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userFullName', data.full_name);
+                    
+                    // 2. Alihkan ke halaman index.html
+                    window.location.href = 'index.html';
+                }
+
+            } catch (err) {
+                console.error('Error detail:', err);
+                alert("Terjadi kesalahan sistem.");
+            } finally {
+                btnLogin.innerText = "Masuk";
+                btnLogin.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>

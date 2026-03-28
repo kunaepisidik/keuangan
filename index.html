@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Utama</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #ffffff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        .btn-logout {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-logout:hover {
+            background-color: #dc2626;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .welcome-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .welcome-card h1 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .welcome-card p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .user-name {
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .stat-item strong {
+            font-size: 18px;
+            color: #1e293b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MyApps</div>
+        <button class="btn-logout" onclick="handleLogout()">Keluar</button>
+    </nav>
+
+    <main>
+        <div class="welcome-card">
+            <h1>Selamat Datang!</h1>
+            <p>Halo, <span id="display-name" class="user-name">Pengguna</span>. Anda berhasil masuk ke sistem.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span>Status Akun</span>
+                    <strong>Aktif</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Role</span>
+                    <strong>User</strong>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 1. Proteksi Halaman: Cek apakah user sudah login
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const fullName = localStorage.getItem('userFullName');
+
+        if (isLoggedIn !== 'true') {
+            // Jika tidak ada data login, arahkan paksa ke halaman login
+            window.location.href = 'login.html';
+        } else {
+            // Jika ada, tampilkan nama lengkap di halaman
+            document.getElementById('display-name').innerText = fullName;
+        }
+
+        // 2. Fungsi Logout
+        function handleLogout() {
+            if (confirm("Apakah Anda yakin ingin keluar?")) {
+                // Hapus semua data di localStorage
+                localStorage.clear();
+                // Arahkan kembali ke login
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+
+</body>
+</html>
